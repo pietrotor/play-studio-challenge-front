@@ -1,0 +1,75 @@
+// Primary Colors
+$primary-orange-light: #FFB39C;  // Color claro/blanco-naranja (izquierda)
+$primary-orange-dark: #E6553B;   // Color naranja oscuro (derecha)
+$primary-orange: #FF8A47;        // Color sólido alternativo
+$primary-orange-hover-light: #FF9F7A; // Hover degradado claro
+$primary-orange-hover-dark: #D1472B;  // Hover degradado oscuro
+
+
+// Text Colors
+$text-primary: #2c2c2c;         // Títulos principales
+$text-secondary: #4a4a4a;       // Nombres de restaurantes
+$text-muted: #8a8a8a;           // Texto secundario y precios
+$text-light: #ffffff;           // Texto en botones
+// Background Colors
+$background-primary: #ffffff;
+$background-card: #ffffff;
+$background-category: #f8f9fa;
+$background-overlay: rgba(0, 0, 0, 0.1);
+
+// Borders and Shadows
+$border-light: #e9ecef;
+$border-medium: #dee2e6;
+$shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+// Rating Colors
+$rating-filled: #ffc107;
+$rating-empty: #e9ecef;
+
+// State Colors
+$success: #28a745;
+$info: #17a2b8;
+$warning: #ffc107;
+$danger: #dc3545;
+
+// Responsive Breakpoints
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-large: 1200px;
+
+// Typography
+$font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-size-base: 16px;
+$font-size-small: 14px;
+$font-size-large: 18px;
+$font-size-xlarge: 24px;
+$font-size-rating: 22px;
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+$line-height-base: 1.5;
+$line-height-tight: 1.2;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// Component Variables
+$card-border-radius: 8px;
+$card-padding: $spacing-lg;
+
+$button-border-radius: 4px;
+$button-padding-vertical: 10px;
+$button-padding-horizontal: 20px;
+
+$category-border-radius: 20px;
+$category-padding-vertical: 8px;
+$category-padding-horizontal: 16px;

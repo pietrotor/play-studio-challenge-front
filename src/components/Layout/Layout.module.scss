@@ -1,0 +1,57 @@
+.layout {
+  min-height: 100vh;
+  background-color: #ffffff;
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 480px) {
+  .layout {
+    .container {
+      padding: 16px;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .layout {
+    .container {
+      padding: 18px;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .layout {
+    .container {
+      padding: 20px;
+      max-width: 900px;
+    }
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .layout {
+    .container {
+      padding: 24px;
+      max-width: 900px;
+    }
+  }
+}
+
+@media (min-width: 1441px) {
+  .layout {
+    .container {
+      padding: 32px;
+      max-width: 1000px;
+    }
+  }
+}

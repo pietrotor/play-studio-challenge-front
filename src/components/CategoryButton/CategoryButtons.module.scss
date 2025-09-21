@@ -1,0 +1,38 @@
+
+@use "../../styles/abstracts/variables" as vars;
+
+.restaurantCategories {
+  display: flex;
+  gap: vars.$spacing-md;
+  overflow-x: auto;
+  padding: vars.$spacing-md 0;
+  margin-bottom: vars.$spacing-lg;
+
+ 
+
+  .button {
+    padding: 16px 16px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-weight: vars.$font-weight-medium;
+    transition: all 0.3s ease;
+    background-color: vars.$background-category;
+    color: vars.$text-secondary;
+    border-color: vars.$border-light;
+    text-wrap: nowrap;
+    font-size: vars.$font-size-large;
+
+    &:hover {
+      border-color: vars.$primary-orange;
+      background-color: vars.$primary-orange-light;
+    }
+
+    &.active {
+      background-color: vars.$primary-orange;
+      color: vars.$text-light;
+      border-color: vars.$primary-orange;
+    }
+  }
+}
+

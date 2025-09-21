@@ -1,0 +1,145 @@
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .imageContainer {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    padding: 18px;
+
+    .image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .divider {
+    height: 1px;
+    background-color: #e7e7e7;
+    border: none;
+    margin: 0;
+  }
+
+  .content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex: 1;
+    gap: 12px;
+
+    .name {
+      font-size: $font-size-large;
+      font-weight: $font-weight-medium;
+      text-align: center;
+      color: #2d3748;
+      margin: 0;
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ratingPriceRow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: auto;
+
+      .rating {
+        .stars {
+          display: flex;
+          gap: 1px;
+
+          .star {
+            font-size: $font-size-rating;
+
+            &.filled {
+              color: #f6ad55;
+            }
+
+            &.partial {
+              background: linear-gradient(90deg, #f6ad55 var(--fill-percentage), #e2e8f0 var(--fill-percentage));
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            }
+
+            &.empty {
+              color: #e2f0e4;
+            }
+          }
+        }
+      }
+
+      .price {
+        font-size: $font-size-base;
+        font-weight: $font-weight-medium;
+      }
+    }
+
+    .viewButton {
+      @include button-primary;
+      position: absolute;
+      bottom: -48px;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 120px;
+
+      &:hover {
+        transform: translateX(-50%) translateY(-1px) !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    min-height: 280px;
+
+    .imageContainer {
+      height: 150px;
+    }
+
+    .content {
+      padding: 12px;
+
+      .name {
+        font-size: $font-size-base;
+      }
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .card {
+    min-height: 300px;
+
+    .imageContainer {
+      height: 160px;
+    }
+  }
+}
