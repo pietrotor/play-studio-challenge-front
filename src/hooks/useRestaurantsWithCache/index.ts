@@ -143,7 +143,9 @@ export const useRestaurantsWithCache = (
         return;
       }
 
-      // If no cache, fetch new data for this category
+      // If no cache, clear current view and fetch new data for this category
+      setCurrentKey(categoryKey); // Change immediately to show loading
+
       try {
         const data = await fetchData({
           location,
@@ -163,8 +165,6 @@ export const useRestaurantsWithCache = (
             ...prev,
             [categoryKey]: ITEMS_PER_PAGE,
           }));
-
-          setCurrentKey(categoryKey);
         }
       } catch (err) {
         console.error(`Error loading category ${categoryKey}:`, err);

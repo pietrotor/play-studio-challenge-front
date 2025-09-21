@@ -1,0 +1,90 @@
+@use "../../styles/abstracts/variables" as vars;
+
+.pageWrapper {
+  min-height: 100vh;
+  position: relative;
+}
+
+.header {
+  background-color: vars.$background-primary;
+
+  .title {
+    color: vars.$text-primary;
+    font-size: vars.$font-size-xlarge;
+    font-weight: vars.$font-weight-bold;
+    margin-bottom: vars.$spacing-lg;
+  }
+}
+
+.categoriesContainer {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: white;
+
+  @media (max-width: vars.$breakpoint-tablet) {
+    padding: vars.$spacing-sm vars.$spacing-md vars.$spacing-xs vars.$spacing-md;
+  }
+}
+
+.page {
+  .currentSection {
+    margin-bottom: vars.$spacing-lg;
+
+    .currentTitle {
+      color: vars.$text-primary;
+      font-size: vars.$font-size-large;
+      font-weight: vars.$font-weight-medium;
+      margin-bottom: vars.$spacing-sm;
+    }
+
+    .loadingText {
+      color: vars.$text-muted;
+      font-size: vars.$font-size-base;
+    }
+  }
+
+  .restaurantsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: vars.$spacing-xl;
+    margin-bottom: vars.$spacing-lg;
+
+    @media (max-width: vars.$breakpoint-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: vars.$spacing-lg;
+    }
+
+    @media (max-width: vars.$breakpoint-mobile) {
+      grid-template-columns: 1fr;
+      gap: vars.$spacing-md;
+    }
+  }
+
+  .loadingContainer {
+    text-align: center;
+    padding: vars.$spacing-xxl;
+
+    .loadingMessage {
+      color: vars.$text-muted;
+      font-size: vars.$font-size-base;
+    }
+  }
+
+  .noResultsContainer {
+    text-align: center;
+    padding: vars.$spacing-xxl;
+
+    .noResultsMessage {
+      color: vars.$text-muted;
+      font-size: vars.$font-size-base;
+    }
+  }
+
+  .infiniteScrollTrigger {
+    margin: vars.$spacing-lg 0;
+    padding: vars.$spacing-lg;
+    min-height: 50px;
+  }
+}

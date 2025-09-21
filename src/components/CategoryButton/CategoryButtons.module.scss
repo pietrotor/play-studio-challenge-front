@@ -5,10 +5,31 @@
   display: flex;
   gap: vars.$spacing-md;
   overflow-x: auto;
-  padding: vars.$spacing-md 0;
+  padding: vars.$spacing-md vars.$spacing-lg;
   margin-bottom: vars.$spacing-lg;
+  border-bottom: 1px solid vars.$border-light;
 
- 
+  /* Estilo de scrollbar más sutil */
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
 
   .button {
     padding: 16px 16px;
