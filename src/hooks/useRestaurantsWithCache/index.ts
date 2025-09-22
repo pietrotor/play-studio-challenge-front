@@ -24,7 +24,6 @@ export const useRestaurantsWithCache = (
 
   const { fetchData, isLoading, error } = useRestaurants();
 
-  // Extract unique categories from 'all' cache
   const availableCategories = useMemo((): IRestaurantCategory[] => {
     const allRestaurants = cache[ALL_CACHE_KEY] || [];
     const categoriesMap = new Map<string, IRestaurantCategory>();
@@ -42,21 +41,14 @@ export const useRestaurantsWithCache = (
     );
   }, [cache]);
 
-  // Get current restaurants based on selected category
   const restaurants = useMemo((): IRestaurant[] => {
     return cache[currentKey] || [];
   }, [cache, currentKey]);
 
-  // Check if we can load more for current category
   const canLoadMore = useMemo((): boolean => {
     const currentRestaurants = cache[currentKey] || [];
-
-    // If we have loaded some data and the last fetch returned exactly ITEMS_PER_PAGE,
-    // we assume there might be more data available
     return currentRestaurants.length > 0 && currentRestaurants.length % ITEMS_PER_PAGE === 0;
   }, [cache, currentKey]);
-
-  // Check if we have any data
   const hasData = useMemo((): boolean => {
     return restaurants.length > 0;
   }, [restaurants]);
@@ -102,7 +94,6 @@ export const useRestaurantsWithCache = (
         offset: currentOffset,
       };
 
-      // If we're not on 'all', add category filter
       if (currentKey !== ALL_CACHE_KEY) {
         params.categories = currentKey;
       }
@@ -128,7 +119,6 @@ export const useRestaurantsWithCache = (
   const filterByCategory = useCallback(
     async (category: IRestaurantCategory | null): Promise<void> => {
       if (category === null) {
-        // Return to 'all' view
         setCurrentKey(ALL_CACHE_KEY);
         setSelectedCategory(null);
         return;
@@ -137,14 +127,12 @@ export const useRestaurantsWithCache = (
       const categoryKey = category.alias;
       setSelectedCategory(category);
 
-      // If category cache exists, switch immediately
       if (cache[categoryKey] && cache[categoryKey].length > 0) {
         setCurrentKey(categoryKey);
         return;
       }
 
-      // If no cache, clear current view and fetch new data for this category
-      setCurrentKey(categoryKey); // Change immediately to show loading
+      setCurrentKey(categoryKey);
 
       try {
         const data = await fetchData({

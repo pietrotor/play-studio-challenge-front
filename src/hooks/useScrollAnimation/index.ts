@@ -9,13 +9,12 @@ export const useScrollAnimation = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          // Una vez visible, desconectar el observer
           observer.disconnect();
         }
       },
       {
-        threshold: 0.1, // Activar cuando 10% de la card sea visible
-        rootMargin: '50px' // Activar un poco antes de que sea completamente visible
+        threshold: 0.1,
+        rootMargin: '50px'
       }
     );
 

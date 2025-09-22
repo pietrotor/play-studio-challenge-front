@@ -31,7 +31,6 @@ export const RestaurantsPage = () => {
     itemHeight: 380,
   });
 
-
   useEffect(() => {
     loadInitialData();
   }, [loadInitialData]);
@@ -44,13 +43,9 @@ export const RestaurantsPage = () => {
     <div className={styles.pageWrapper}>
       <header className={styles.header}>
         <Layout>
-          <h1 className={styles.title}>Restaurants with Cache Demo</h1>
-          <section className={styles.currentSection}>
-            <h3 className={styles.currentTitle}>
-              Current: {selectedCategory?.title || "All"} ({restaurants.length}{" "}
-              restaurants)
-            </h3>
-          </section>
+          <h1 className={styles.title}>
+            Restaurants - Play Studios code challenge
+          </h1>
         </Layout>
       </header>
 
@@ -64,44 +59,46 @@ export const RestaurantsPage = () => {
 
       <Layout>
         <div className={styles.page}>
-
-        {isLoading && !hasData ? (
-          <div className={styles.restaurantsGrid}>
-            {Array.from({ length: 6 }).map((_, index) => (
-              <div key={index} className={styles.restaurantItem}>
-                <RestaurantCardSkeleton />
-              </div>
-            ))}
-          </div>
-        ) : hasData ? (
-          <div className={styles.restaurantsGrid}>
-            {restaurants.map((restaurant) => (
-              <div key={restaurant.id} className={styles.restaurantItem}>
-                <RestaurantCard restaurant={restaurant} />
-              </div>
-            ))}
-          </div>
-        ) : (
-          !isLoading && (
-            <div className={styles.noResultsContainer}>
-              <p className={styles.noResultsMessage}>No restaurants found.</p>
+          {isLoading && !hasData ? (
+            <div className={styles.restaurantsGrid}>
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div key={index} className={styles.restaurantItem}>
+                  <RestaurantCardSkeleton />
+                </div>
+              ))}
             </div>
-          )
-        )}
-
-        {canLoadMore && (
-          <div ref={loadMoreRef} className={styles.infiniteScrollTrigger}>
-            {isLoading && (
-              <div className={styles.restaurantsGrid}>
-                {Array.from({ length: 3 }).map((_, index) => (
-                  <div key={`load-more-${index}`} className={styles.restaurantItem}>
-                    <RestaurantCardSkeleton />
-                  </div>
-                ))}
+          ) : hasData ? (
+            <div className={styles.restaurantsGrid}>
+              {restaurants.map((restaurant) => (
+                <div key={restaurant.id} className={styles.restaurantItem}>
+                  <RestaurantCard restaurant={restaurant} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            !isLoading && (
+              <div className={styles.noResultsContainer}>
+                <p className={styles.noResultsMessage}>No restaurants found.</p>
               </div>
-            )}
-          </div>
-        )}
+            )
+          )}
+
+          {canLoadMore && (
+            <div ref={loadMoreRef} className={styles.infiniteScrollTrigger}>
+              {isLoading && (
+                <div className={styles.restaurantsGrid}>
+                  {Array.from({ length: 3 }).map((_, index) => (
+                    <div
+                      key={`load-more-${index}`}
+                      className={styles.restaurantItem}
+                    >
+                      <RestaurantCardSkeleton />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </Layout>
     </div>

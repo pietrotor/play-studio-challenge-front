@@ -9,7 +9,6 @@
   margin-bottom: vars.$spacing-lg;
   border-bottom: 1px solid vars.$border-light;
 
-  /* Estilo de scrollbar más sutil */
   &::-webkit-scrollbar {
     height: 4px;
   }
@@ -27,7 +26,6 @@
     }
   }
 
-  /* Firefox */
   scrollbar-width: thin;
   scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
 

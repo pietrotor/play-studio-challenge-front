@@ -1,7 +1,6 @@
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { Image } from '../Image';
 
-// Mock the Skeleton component
 jest.mock('@/components/common/Skeleton', () => ({
   Skeleton: ({ style }: { style?: React.CSSProperties }) => (
     <div data-testid="skeleton" style={style}>Loading...</div>
@@ -9,7 +8,6 @@ jest.mock('@/components/common/Skeleton', () => ({
 }));
 
 describe('Image', () => {
-  // Helper function to simulate image load/error
   const simulateImageEvent = (element: HTMLElement, eventType: 'load' | 'error') => {
     fireEvent(element, new Event(eventType));
   };
@@ -26,7 +24,6 @@ describe('Image', () => {
 
     const image = screen.getByAltText('Test image');
 
-    // Simulate successful image load
     simulateImageEvent(image, 'load');
 
     await waitFor(() => {
@@ -48,10 +45,8 @@ describe('Image', () => {
 
     const image = screen.getByAltText('Test image');
 
-    // Simulate error on first image
     simulateImageEvent(image, 'error');
 
-    // Wait for fallback to load and then simulate load
     await waitFor(() => {
       expect(image).toHaveAttribute('src', 'valid-image.jpg');
     });
@@ -75,15 +70,12 @@ describe('Image', () => {
 
     const image = screen.getByAltText('Test image');
 
-    // Simulate error on first image
     simulateImageEvent(image, 'error');
 
-    // Wait for fallback to load
     await waitFor(() => {
       expect(image).toHaveAttribute('src', 'invalid-fallback.jpg');
     });
 
-    // Simulate error on fallback image
     simulateImageEvent(image, 'error');
 
     await waitFor(() => {
@@ -129,15 +121,12 @@ describe('Image', () => {
 
     const image = screen.getByAltText('Test image');
 
-    // Simulate error on first image
     simulateImageEvent(image, 'error');
 
-    // Wait for fallback to load
     await waitFor(() => {
       expect(image).toHaveAttribute('src', 'invalid-fallback.jpg');
     });
 
-    // Simulate error on fallback image
     simulateImageEvent(image, 'error');
 
     await waitFor(() => {

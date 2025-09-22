@@ -16,3 +16,10 @@ export interface ICategory {
   alias: string;
   title: string;
 }
+
+export interface ILoaderProps {
+  duration?: number;
+  onLoadingComplete?: () => void;
+  logoSrc?: string;
+  logoAlt?: string;
+}

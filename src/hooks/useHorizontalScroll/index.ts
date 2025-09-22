@@ -8,12 +8,10 @@ export const useHorizontalScroll = () => {
     if (!element) return;
 
     const handleWheel = (e: WheelEvent) => {
-      // Solo aplicar scroll horizontal si hay contenido que hacer scroll
       if (element.scrollWidth > element.clientWidth) {
         e.preventDefault();
 
-        // Scroll directo más fluido - sin smooth para evitar lag
-        const scrollAmount = e.deltaY * 0.8; // Velocidad más natural
+        const scrollAmount = e.deltaY * 0.8;
         element.scrollLeft += scrollAmount;
       }
     };

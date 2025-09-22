@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/index.scss'
-import { RestaurantsPage } from './pages/RestaurantsPage'
+import { App } from './App'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RestaurantsPage />
+    <App />
   </StrictMode>,
 )

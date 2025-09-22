@@ -22,11 +22,9 @@ export const Image: React.FC<IImageProps> = ({
   const handleError = () => {
     setIsLoading(false);
     if (currentSrc !== fallbackSrc) {
-      // Intentar con la imagen de fallback
       setCurrentSrc(fallbackSrc);
       setIsLoading(true);
     } else {
-      // Si incluso el fallback falla, mostrar error
       setHasError(true);
     }
   };
@@ -39,12 +37,10 @@ export const Image: React.FC<IImageProps> = ({
 
   return (
     <div className={styles.imageContainer}>
-      {/* Skeleton loader */}
       <div className={`${styles.skeleton} ${!isLoading ? styles.hidden : ''}`}>
         <Skeleton style={{ width: '100%', height: '100%' }} />
       </div>
 
-      {/* Imagen */}
       {!hasError && (
         <img
           ref={imgRef}
@@ -57,7 +53,6 @@ export const Image: React.FC<IImageProps> = ({
         />
       )}
 
-      {/* Estado de error */}
       {hasError && (
         <div className={styles.errorState}>
           <div>

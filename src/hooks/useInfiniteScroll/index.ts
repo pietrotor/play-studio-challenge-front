@@ -4,11 +4,11 @@ interface IUseInfiniteScrollProps {
   hasNextPage: boolean;
   isFetching: boolean;
   fetchNextPage: () => void;
-  totalItems?: number;        // Total de items mostrados
-  triggerOffset?: number;     // Elementos antes del final para activar (ej: 6)
-  itemsPerRow?: number;       // Items por fila (mobile=1, desktop=3)
-  itemHeight?: number;        // Altura aproximada de cada item en px
-  rootMargin?: string;        // Fallback si no se usan los parámetros de elementos
+  totalItems?: number;
+  triggerOffset?: number;
+  itemsPerRow?: number;
+  itemHeight?: number;
+  rootMargin?: string;
   threshold?: number;
 }
 
@@ -19,25 +19,22 @@ export const useInfiniteScroll = ({
   totalItems,
   triggerOffset,
   itemsPerRow,
-  itemHeight = 400, // Altura aproximada de RestaurantCard
+  itemHeight = 400,
   rootMargin,
   threshold = 0.1,
 }: IUseInfiniteScrollProps) => {
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
-  // Calcular rootMargin dinámicamente basado en elementos
   const calculatedRootMargin = useMemo(() => {
-    if (rootMargin) return rootMargin; // Usar el valor manual si se proporciona
+    if (rootMargin) return rootMargin;
 
     if (totalItems && triggerOffset && itemsPerRow) {
-      // Calcular cuántas filas representan el triggerOffset
       const triggerRows = Math.ceil(triggerOffset / itemsPerRow);
-      // Calcular la distancia en píxeles
       const marginInPx = triggerRows * itemHeight;
       return `${marginInPx}px`;
     }
 
-    return '100px'; // Fallback por defecto
+    return '100px';
   }, [rootMargin, totalItems, triggerOffset, itemsPerRow, itemHeight]);
 
   const handleObserver = useCallback(

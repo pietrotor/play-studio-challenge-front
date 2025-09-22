@@ -5,7 +5,6 @@ import type { IRestaurant } from '../../../types/restaurant';
 import type { IButtonProps } from '../../common/Button/types';
 import type { IImageProps } from '../../common/Image/types';
 
-// Mock the hooks and components
 jest.mock('@/hooks/useScrollAnimation', () => ({
   useScrollAnimation: () => ({
     ref: jest.fn(),
@@ -43,7 +42,6 @@ jest.mock('../utils/renderStarts', () => ({
   ),
 }));
 
-// Helper para setup/cleanup de window.open mock
 const withWindowOpenMock = (testFn: (mockOpen: jest.Mock) => Promise<void> | void) => {
   return async () => {
     const originalOpen = window.open;

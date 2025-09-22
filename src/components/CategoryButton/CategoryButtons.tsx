@@ -11,7 +11,6 @@ export const CategoryButtons = ({
   const { containerRef, buttonRefs } = useAutoScroll(selectedCategory?.alias);
   const horizontalScrollRef = useHorizontalScroll();
 
-  // Combinar ambas refs
   const setRefs = (el: HTMLDivElement | null) => {
     containerRef.current = el;
     if (horizontalScrollRef && 'current' in horizontalScrollRef) {
@@ -28,7 +27,6 @@ export const CategoryButtons = ({
             buttonRefs.current[category.alias] = el;
           }}
           onClick={() => {
-            // Si la categoría ya está seleccionada, deseleccionarla (mostrar todas)
             if (selectedCategory?.alias === category.alias) {
               onCategorySelect(null);
             } else {
