@@ -1,3 +1,5 @@
+@use "../../styles/abstracts/variables" as vars;
+
 .card {
   background: white;
   border-radius: 12px;
@@ -8,12 +10,19 @@
   height: 100%;
   padding: 28px;
   width: 100%;
-  min-width: 0;
-  flex-shrink: 0;
   cursor: pointer;
 
-  &:hover {
-    transform: translateY(-2px);
+  // Estado inicial: siempre oculto hasta que se active la animación
+  opacity: 0;
+  transform: translateY(30px);
+
+  // Cuando se activa la animación
+  &.visible {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  &.visible:hover {
+    transform: translateY(-2px) !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   }
 
@@ -118,18 +127,106 @@
 
 @media (max-width: 768px) {
   .card {
-    min-height: 280px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: vars.$spacing-md 0;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    column-gap: vars.$spacing-md;
+    align-items: start;
+    height: auto;
+    min-height: auto;
 
     .imageContainer {
-      height: 150px;
+      width: 120px;
+      height: 120px;
+      border-radius: vars.$card-border-radius;
+      overflow: hidden;
+      padding: 0;
+
+      .image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+
+        &:hover {
+          transform: none;
+        }
+      }
     }
 
     .content {
-      padding: 12px;
+      padding: 0;
+      display: grid;
+      grid-template-rows: auto auto auto;
+      row-gap: vars.$spacing-sm;
+      flex: none;
+      gap: 0;
+      position: relative;
 
       .name {
-        font-size: $font-size-base;
+        font-size: vars.$font-size-base;
+        font-weight: vars.$font-weight-bold;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: left;
+        margin: 0;
+        line-height: 1.2;
       }
+
+      .divider {
+        display: none;
+      }
+
+      .ratingPriceRow {
+        margin-bottom: 0;
+        align-items: center;
+        justify-content: flex-start;
+        gap: vars.$spacing-md;
+
+        .rating {
+          .stars {
+            gap: 2px;
+
+            .star {
+              font-size: 14px;
+            }
+          }
+        }
+
+        .price {
+          font-size: vars.$font-size-small;
+        }
+      }
+
+      .viewButton {
+        position: static;
+        transform: none;
+        min-width: 80px;
+        height: 32px;
+        padding: 0 vars.$spacing-sm;
+        margin-top: vars.$spacing-xs;
+        align-self: start;
+        font-size: vars.$font-size-small;
+
+        &:hover {
+          transform: none !important;
+        }
+      }
+    }
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    &.visible:hover {
+      transform: none !important;
+      box-shadow: none;
     }
   }
 }
@@ -141,5 +238,17 @@
     .imageContainer {
       height: 160px;
     }
+  }
+}
+
+// Animación keyframe para fade in + slide up
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

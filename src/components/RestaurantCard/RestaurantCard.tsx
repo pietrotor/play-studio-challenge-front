@@ -2,7 +2,9 @@ import React from "react";
 import styles from "./RestaurantCard.module.scss";
 import type { IRestaurant } from "@/types/restaurant";
 import { Button } from "@/components/common/Button";
+import { Image } from "@/components/common/Image";
 import { renderStars } from "./utils/renderStarts";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 interface IRestaurantCardProps {
   restaurant: IRestaurant;
@@ -11,20 +13,30 @@ interface IRestaurantCardProps {
 export const RestaurantCard: React.FC<IRestaurantCardProps> = ({
   restaurant,
 }) => {
+  const { ref, isVisible } = useScrollAnimation();
+
   const handleViewClick = () => {
     if (restaurant.url) {
       window.open(restaurant.url, "_blank", "noopener,noreferrer");
     }
   };
 
+  const cardClasses = [
+    styles.card,
+    isVisible ? styles.visible : ''
+  ].filter(Boolean).join(' ');
+
   return (
-    <div className={styles.card} onClick={handleViewClick}>
+    <div
+      ref={ref}
+      className={cardClasses}
+      onClick={handleViewClick}
+    >
       <div className={styles.imageContainer}>
-        <img
+        <Image
           src={restaurant.image_url || "/placeholder-restaurant.jpg"}
           alt={restaurant.name}
           className={styles.image}
-          loading="lazy"
         />
       </div>
 

@@ -57,8 +57,18 @@
     }
 
     @media (max-width: vars.$breakpoint-mobile) {
-      grid-template-columns: 1fr;
-      gap: vars.$spacing-md;
+      display: block;
+
+      .restaurantItem {
+        &:not(:last-child) {
+          border-bottom: 1px solid vars.$border-light;
+          margin-bottom: 0;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
     }
   }
 

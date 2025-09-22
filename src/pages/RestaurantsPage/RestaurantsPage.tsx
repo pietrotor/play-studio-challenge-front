@@ -31,6 +31,7 @@ export const RestaurantsPage = () => {
     itemHeight: 380,
   });
 
+
   useEffect(() => {
     loadInitialData();
   }, [loadInitialData]);
@@ -67,13 +68,17 @@ export const RestaurantsPage = () => {
         {isLoading && !hasData ? (
           <div className={styles.restaurantsGrid}>
             {Array.from({ length: 6 }).map((_, index) => (
-              <RestaurantCardSkeleton key={index} />
+              <div key={index} className={styles.restaurantItem}>
+                <RestaurantCardSkeleton />
+              </div>
             ))}
           </div>
         ) : hasData ? (
           <div className={styles.restaurantsGrid}>
             {restaurants.map((restaurant) => (
-              <RestaurantCard key={restaurant.id} restaurant={restaurant} />
+              <div key={restaurant.id} className={styles.restaurantItem}>
+                <RestaurantCard restaurant={restaurant} />
+              </div>
             ))}
           </div>
         ) : (
@@ -89,7 +94,9 @@ export const RestaurantsPage = () => {
             {isLoading && (
               <div className={styles.restaurantsGrid}>
                 {Array.from({ length: 3 }).map((_, index) => (
-                  <RestaurantCardSkeleton key={`load-more-${index}`} />
+                  <div key={`load-more-${index}`} className={styles.restaurantItem}>
+                    <RestaurantCardSkeleton />
+                  </div>
                 ))}
               </div>
             )}

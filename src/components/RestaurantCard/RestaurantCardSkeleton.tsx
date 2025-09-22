@@ -1,11 +1,20 @@
 import React from "react";
 import styles from "./RestaurantCard.module.scss";
 import { Skeleton } from "@/components/common/Skeleton";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 export const RestaurantCardSkeleton: React.FC = () => {
+  const { ref, isVisible } = useScrollAnimation();
+
+  const cardClasses = [
+    styles.card,
+    isVisible ? styles.visible : ''
+  ].filter(Boolean).join(' ');
+
   return (
     <div
-      className={styles.card}
+      ref={ref}
+      className={cardClasses}
       style={{
         cursor: 'default',
         width: '100%',

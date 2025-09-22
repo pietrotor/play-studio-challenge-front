@@ -1,0 +1,64 @@
+@use "../../../styles/abstracts/variables" as vars;
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  .skeleton {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+
+    &.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+    position: relative;
+    z-index: 1;
+
+    &.loading {
+      opacity: 0;
+    }
+
+    &.loaded {
+      opacity: 1;
+    }
+  }
+
+  .errorState {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: vars.$background-category;
+    color: vars.$text-muted;
+    font-size: vars.$font-size-small;
+    z-index: 3;
+
+    .errorIcon {
+      font-size: vars.$spacing-lg;
+      margin-bottom: vars.$spacing-xs;
+    }
+
+    .errorText {
+      text-align: center;
+    }
+  }
+}
