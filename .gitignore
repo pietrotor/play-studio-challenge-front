@@ -25,4 +25,10 @@ dist-ssr
 
 # Environment files
 .env
+.env.*.local
+**/.env
+**/.env.*.local
+
+# Claude file (cubre mayúsc/minúsc)
+claude.md
 CLAUDE.md

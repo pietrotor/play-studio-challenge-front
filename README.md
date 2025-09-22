@@ -35,8 +35,6 @@ src/
 # install deps
 pnpm i   # or: pnpm i / yarn
 
-echo "VITE_REVERSE_PROXY_URL=" > .env
-
 # dev
 pnpm run dev
 
