@@ -6,7 +6,6 @@ export interface IDataResponse<T> {
 
 export interface IApiConfig {
   baseUrl: string;
-  apiKey: string;
   endpoints: {
     search: string;
   };
