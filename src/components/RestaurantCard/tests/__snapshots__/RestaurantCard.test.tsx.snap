@@ -1,0 +1,122 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`RestaurantCard matches snapshot for complete restaurant data 1`] = `
+<div
+  class="card visible"
+>
+  <div
+    class="imageContainer"
+  >
+    <img
+      alt="Test Restaurant"
+      class="image"
+      data-testid="restaurant-image"
+      src="https://example.com/image.jpg"
+    />
+  </div>
+  <div
+    class="content"
+  >
+    <h3
+      class="name"
+      title="Test Restaurant"
+    >
+      Test Restaurant
+    </h3>
+    <hr
+      class="divider"
+    />
+    <div
+      class="ratingPriceRow"
+    >
+      <div
+        class="rating"
+      >
+        <div
+          class="stars"
+          title="Rating: 4.5"
+        >
+          <div
+            data-testid="stars"
+          >
+            4.5
+             stars
+          </div>
+        </div>
+      </div>
+      <div
+        class="price"
+      >
+        $$
+      </div>
+    </div>
+    <button
+      class="viewButton"
+      data-testid="view-button"
+    >
+      VIEW
+    </button>
+  </div>
+</div>
+`;
+
+exports[`RestaurantCard matches snapshot for restaurant without optional fields 1`] = `
+<div
+  class="card visible"
+>
+  <div
+    class="imageContainer"
+  >
+    <img
+      alt="Test Restaurant"
+      class="image"
+      data-testid="restaurant-image"
+      src="/placeholder-restaurant.jpg"
+    />
+  </div>
+  <div
+    class="content"
+  >
+    <h3
+      class="name"
+      title="Test Restaurant"
+    >
+      Test Restaurant
+    </h3>
+    <hr
+      class="divider"
+    />
+    <div
+      class="ratingPriceRow"
+    >
+      <div
+        class="rating"
+      >
+        <div
+          class="stars"
+          title="Rating: 0"
+        >
+          <div
+            data-testid="stars"
+          >
+            0
+             stars
+          </div>
+        </div>
+      </div>
+      <div
+        class="price"
+      >
+        $
+      </div>
+    </div>
+    <button
+      class="viewButton"
+      data-testid="view-button"
+      disabled=""
+    >
+      VIEW
+    </button>
+  </div>
+</div>
+`;

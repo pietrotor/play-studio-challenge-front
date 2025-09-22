@@ -1,0 +1,61 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`CategoryButtons matches snapshot with empty categories 1`] = `
+<div
+  class="restaurantCategories"
+/>
+`;
+
+exports[`CategoryButtons matches snapshot with no selection 1`] = `
+<div
+  class="restaurantCategories"
+>
+  <button
+    class="button "
+  >
+    Italian
+  </button>
+  <button
+    class="button "
+  >
+    Mexican
+  </button>
+  <button
+    class="button "
+  >
+    Chinese
+  </button>
+  <button
+    class="button "
+  >
+    American
+  </button>
+</div>
+`;
+
+exports[`CategoryButtons matches snapshot with selected category 1`] = `
+<div
+  class="restaurantCategories"
+>
+  <button
+    class="button active"
+  >
+    Italian
+  </button>
+  <button
+    class="button "
+  >
+    Mexican
+  </button>
+  <button
+    class="button "
+  >
+    Chinese
+  </button>
+  <button
+    class="button "
+  >
+    American
+  </button>
+</div>
+`;

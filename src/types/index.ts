@@ -11,3 +11,8 @@ export interface IApiConfig {
     search: string;
   };
 }
+
+export interface ICategory {
+  alias: string;
+  title: string;
+}

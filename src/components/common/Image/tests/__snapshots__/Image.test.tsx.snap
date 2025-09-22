@@ -1,0 +1,57 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Image matches snapshot for error state 1`] = `
+<div
+  class="imageContainer"
+>
+  <div
+    class="skeleton hidden"
+  >
+    <div
+      data-testid="skeleton"
+      style="width: 100%; height: 100%;"
+    >
+      Loading...
+    </div>
+  </div>
+  <div
+    class="errorState"
+  >
+    <div>
+      <div
+        class="errorIcon"
+      >
+        🍽️
+      </div>
+      <div
+        class="errorText"
+      >
+        Image not available
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Image matches snapshot for loading state 1`] = `
+<div
+  class="imageContainer"
+>
+  <div
+    class="skeleton "
+  >
+    <div
+      data-testid="skeleton"
+      style="width: 100%; height: 100%;"
+    >
+      Loading...
+    </div>
+  </div>
+  <img
+    alt="Test image"
+    class="image loading"
+    loading="lazy"
+    src="test-image.jpg"
+  />
+</div>
+`;

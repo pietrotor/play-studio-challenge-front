@@ -8,15 +8,11 @@ const createApiConfig = (): IApiConfig => {
     throw new Error("VITE_YELP_URL environment variable is required");
   }
 
-  if (!apiKey) {
-    throw new Error("VITE_YELP_API_KEY environment variable is required");
-  }
-
   return {
     baseUrl,
     apiKey,
     endpoints: {
-      search: "/v3/businesses/search",
+      search: "/businesses/search",
     },
   };
 };

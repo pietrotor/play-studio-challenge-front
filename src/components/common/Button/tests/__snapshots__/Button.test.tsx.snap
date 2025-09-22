@@ -1,0 +1,50 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Button matches snapshot for disabled state 1`] = `
+<button
+  class="button primary md"
+  disabled=""
+>
+  Disabled
+</button>
+`;
+
+exports[`Button matches snapshot for large size 1`] = `
+<button
+  class="button primary lg"
+>
+  Large
+</button>
+`;
+
+exports[`Button matches snapshot for outline variant 1`] = `
+<button
+  class="button outline md"
+>
+  Outline
+</button>
+`;
+
+exports[`Button matches snapshot for primary variant 1`] = `
+<button
+  class="button primary md"
+>
+  Primary
+</button>
+`;
+
+exports[`Button matches snapshot for secondary variant 1`] = `
+<button
+  class="button secondary md"
+>
+  Secondary
+</button>
+`;
+
+exports[`Button matches snapshot for small size 1`] = `
+<button
+  class="button primary sm"
+>
+  Small
+</button>
+`;
